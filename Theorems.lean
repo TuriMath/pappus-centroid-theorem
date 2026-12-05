@@ -2,3 +2,4 @@
 import Theorems.PappusCentroidTheorem.A
 import Theorems.PappusCentroidTheorem.B
 import Theorems.PappusCentroidTheorem.Equiv
+import Theorems.PappusCentroidTheorem.Proof

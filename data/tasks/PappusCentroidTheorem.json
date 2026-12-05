@@ -1,0 +1,14 @@
+{
+  "slug": "PappusCentroidTheorem",
+  "issue": "TuriMath/pappus-centroid-theorem#1",
+  "tier": 3,
+  "source": "Pappus, Collection VII; Guldin 1640; Wikipedia 'Pappus's centroid theorem', second theorem",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["lintegral_comp_polarCoord_symm", "Measure.prod_apply", "measure_preimage_equiv", "volume_preserving_prodAssoc", "lintegral_prod", "Measure.prod_restrict", "lintegral_indicator_const", "ofReal_integral_eq_lintegral_ofReal", "measurable_measure_prodMk_left", "Complex.norm_mul_cos_arg"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Solid = cylindrical preimage of F (needs F in x>=0). Volume = integral over (a,b) of the slice measure g(sqrt(a^2+b^2)); polar coordinates give 2*pi * lintegral r*g(r), which Fubini identifies with 2*pi * integral_F x dA = A*d. Worked first pass."
+}

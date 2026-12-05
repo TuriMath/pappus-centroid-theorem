@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+cf2edbaa43bac1ae7cc2b6019054d4f1330a45860e6e309c8b3d51a38fa915ec  Theorems/PappusCentroidTheorem/A.lean
+eec64702f89ed7d6ce87fb20a6dc263cdfe68c5ac823e9fb1134cbe68145073b  Theorems/PappusCentroidTheorem/B.lean
+15955821917b9a371eacfa5d19de71087755acb65ecf92e1ff7d9469cc17d321  Theorems/PappusCentroidTheorem/Equiv.lean

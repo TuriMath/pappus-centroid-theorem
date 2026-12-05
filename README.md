@@ -1,27 +1,20 @@
-# <Theorem name>
+# Pappus's centroid theorem (second theorem)
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let F be a bounded measurable plane figure of positive area A, lying in a closed half-plane bounded by an axis in its plane (it may touch the axis). The volume V of the solid obtained by rotating F once around the axis equals A·d, where d is the length of the circle traced by the centroid of F, that is d = 2π times the centroid's distance to the axis. In Lean the plane is the (x, z)-plane in ℝ³, the axis is the z-axis, F ⊆ {x ≥ 0}, and V is 3-dimensional Lebesgue measure.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Pappus's centroid theorem", section "The second theorem"; Pappus of Alexandria, *Collection* Book VII; P. Guldin, *De centro gravitatis* (1640).
+**Status:** verified, Tier 3; proof in TuriMath/pappus-centroid-theorem#3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/PappusCentroidTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Because F lies in {x ≥ 0}, the solid is exactly the set of points whose cylindrical coordinates (r, z) lie in F. Its volume is then the integral over the (x, y)-plane of the slice measure g(√(x² + y²)), where g(r) is the length of the slice of F at x = r. Mathlib's polar coordinates (`lintegral_comp_polarCoord_symm`) turn this into 2π ∫ r·g(r) dr, and Fubini identifies that with 2π ∫_F x dA = A·d.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
